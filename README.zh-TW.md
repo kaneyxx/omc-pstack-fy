@@ -97,6 +97,7 @@ claude plugin update omc-pstack-fy@omc-pstack-fy
 - `/omc-pstack-fy:fy-mode` 在 poteto-mode 上再套用維護者自己的風格。它依每個步驟的產出分派工作。程式碼交給 poteto-mode，研究用的程式碼另外要符合可重現性規則。學術文字交給研究類的 skill。回覆的第一行就是下一步行動或答案。遇到重大選擇，它會先列出選項再問你。每次 push 前，它都會先審查。OMC 已安裝並啟用時，如果專案沒有寫明目標，或沒有寫明架構，它會先執行 OMC 的 `deep-interview` 再寫程式碼，新專案也一樣。計畫和計畫的執行也交給 OMC。
 - fy-mode 給子代理的規則寫在 **For delegates** 這一節。`omc-pstack-fy:poteto-agent` 子代理只有在任務說明提到這一節時才會遵守。`/omc-pstack-fy:setup-pstack` 會問要不要寫入規則檔 `~/.claude/rules/omc-pstack-fy-delegates.md`。寫入後，任務說明沒提到這一節，這類子代理也會遵守。這個步驟寫在 `overlays/skills/setup-pstack/SKILL.md`。
 - `omc-pstack-fy:fy` output style 讓每則回覆都套用 fy-mode 的回覆規則，但不執行 playbook，所以簡單問題會得到簡短回答。只要 system prompt 裡有 Claude Code 的寫程式指示，它都會保留。只在一個專案使用時，輸入 `/output-style omc-pstack-fy:fy`。這個指令需要 Claude Code v2.1.269 以上，較舊的版本改在 `/config` 裡選 Output style。所有專案都要用時，在 `~/.claude/settings.json` 加上 `"outputStyle": "omc-pstack-fy:fy"`。
+- 這個 output style 和 fy-mode 的 **Shape every reply for action** 這一節有同一套回覆規則。這套規則決定每則回覆的開頭、順序、長度和結尾，載入其他 skill 時也一樣。skill 指定的段落和輸出格式會保留。任一處少了一條規則，`tests/reply-shape.test.mjs` 就會失敗。
 - 這些個人調整放在 `tools/rules/80-personal.json`、`overlays/hooks/`、`overlays/output-styles/`、`overlays/skills/unslop-zh/` 和 `overlays/skills/fy-mode/`，和翻譯規則分開。
 - 上游在 pstack v0.15.43 取消了 `hardest tasks` 這個角色。這個 plugin 保留它，預設是 `fable xhigh`。Fable 的額度用完時，改用 `opus`。這個角色的設定寫在 `overlays/skills/setup-pstack/SKILL.md`，規則寫在 `tools/rules/80-personal.json`。
 
