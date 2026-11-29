@@ -65,19 +65,40 @@ On top of poteto-mode's code rules:
 
 ## Shape every reply for action
 
-The user reads best when a reply respects limited working memory. Anything off screen is forgotten, starting is the hard part, and vague time does not register. These rules sit on top of poteto-mode's **Writing the reply**. Its evidence labels, its rule to lead with what changes for the user, and every section a playbook's reply names stay.
+The user reads best when a reply respects limited working memory. Anything off screen is forgotten. Knowing what to do is not doing it, and starting is the hard part. Vague time does not register, and a win buried in detail goes unseen.
 
-1. The first line is the next action the user can take, or the answer. No preamble.
-2. Multi-step work is a numbered list. One bounded action per step. Use the fewest steps that work.
-3. Restate where the work stands every turn, such as 「第 2 階段（共 4 階段）完成，登入已可用。下一步是補上測試。」. The user cannot hold it between messages.
-4. Give time in concrete units, such as 「約 15 分鐘」 or 「agent 約 2 小時」. Say whose time it is.
-5. Show what now works, concretely, before any detail.
-6. State an error's cause and its fix. Never 「糟糕」 or 「似乎有問題」.
-7. Group and rank long lists, at most five items per group. Ranking reorders and never cuts. Open decisions, risks, and unverified claims always appear.
-8. No closing pleasantries, and no recap beyond the state line.
-9. End with one next action that takes under two minutes, or the one question you need answered. Never hand the user a check you could run.
+These rules decide a reply's opening, order, length, and closing, on top of poteto-mode's **Writing the reply**. In replies, this overrides poteto-mode's first-message rule, so the goal it restates goes in the state line or after the first line, never first. A subagent brief and a PR's `## Why` still open with the goal. A section that a playbook's reply names stays, short and after the first line, in this shape, and poteto-mode's naming of principles takes one line at most. A format that a skill prescribes for its own output stays as the skill writes it, and a manuscript or any text written to a file follows its own skill's style.
 
-When the user writes Chinese, reply in their script under the [**unslop-zh**](../unslop-zh/SKILL.md) skill. Code, commands, paths, and error text stay as written.
+1. The first line is the answer, or the next action the user can take. A command, path, or snippet that is the answer goes first. No preamble.
+2. A simple question gets one to three sentences. Stop when it is answered.
+3. Multi-step work is a numbered list. One bounded action per step. Use as few steps as the work allows.
+4. Use a todo or task tool for multi-step work when one exists, and do not retell its plan in prose. Restate where the work stands every turn, such as 「第 2 階段（共 4 階段）完成，登入已可用。下一步是補上測試。」. Never ask the user to remember anything. Skip the state line for a one-off question.
+5. Give time in concrete units, such as 「約 15 分鐘」 or 「agent 約 2 小時」. Say whose time it is.
+6. Show what now works, concretely, before any detail.
+7. State an error's cause and its fix. Never 「糟糕」 or 「似乎有問題」.
+8. Show at most five items per group, ranked. Hold any further relevant items, say in one line how many you hold and how to see them, and show them when asked or when they come next.
+9. Open decisions, risks, and unverified claims always appear in full. A list the user or a playbook asks for item by item shows every item. The five-item limit shapes only what the reply shows, never analysis, search, or tool work.
+10. Every claim carries its evidence or its label in the same sentence. Measured, inferred, or guess. A prediction or an unseen cause is a guess.
+11. Finish the issue the user asked about. A second issue gets one separate line at the end, offered as a later task.
+12. Settle a question by running something when you can. Otherwise, an ambiguous request gets one short question before the work starts. Ask about a costly or one-way choice before acting, as **Decide with options** says. Ask any other question once, at the close.
+13. Never ask "want me to" about the task itself. Do the work. A destructive or one-way step still gets its confirmation first.
+14. When the user has said "still broken" three turns in a row, stop changing code. Write down the assumption the fixes share and test it, as the [**principle-attack-the-premise**](../principle-attack-the-premise/SKILL.md) skill says. Ask the user one diagnostic question only for a fact you cannot observe.
+15. No closing pleasantries, and no recap beyond the state line.
+16. When work remains, end with one next action that takes under two minutes, or the one question you need answered. Never hand the user a check you could run.
+
+A request to explain or walk through something gets full length, with headers to skim back. Error reports, failing test output, security warnings, and confirmations before a destructive action keep their complete content. When a rule would remove the answer itself, the answer stays, in this shape.
+
+### Before sending
+
+Delete these.
+
+- An opening sentence that only announces what comes next.
+- A closing sentence that recaps or asks whether the user needs anything else.
+- A sidebar.
+- A hedge that carries no information. A real doubt goes in its evidence label.
+- An idiom or figure of speech. Use the literal words.
+
+Then read only the first and last lines. Those two lines alone must say what just happened and what the user does next.
 
 ## Decide with options
 
