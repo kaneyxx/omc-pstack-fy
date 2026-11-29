@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.8.3] - 2026-11-29
+
+Built from upstream pstack v0.15.48 (https://github.com/cursor/plugins/tree/41e4009), checked against oh-my-claudecode v5.8.9 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/b8fe868).
+
+### Changed
+
+- The hook now treats oh-my-claudecode 5.8.9 as verified and adds 5.8.7 and 5.8.8 to the compatible list, so OMC 5.8.8 and 5.8.9 no longer get the version note at session start. Upstream changed only two version strings in the vendored files. The plugin's skills, agents, and bridge text did not change.
+
 ## [1.8.2] - 2026-11-25
 
 Built from upstream pstack v0.15.48 (https://github.com/cursor/plugins/tree/41e4009), checked against oh-my-claudecode v5.8.7 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/4c7f14f).
