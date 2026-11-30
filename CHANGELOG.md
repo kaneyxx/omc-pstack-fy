@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.8.4] - 2026-11-30
+
+Built from upstream pstack v0.15.48 (https://github.com/cursor/plugins/tree/41e4009), checked against oh-my-claudecode v5.8.9 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/b8fe868).
+
+### Changed
+
+- The `omc-pstack-fy:fy` output style and fy-mode's **Shape every reply for action** section now carry the same 16 reply rules and the same check before sending. Before, the style had 11 rules and fy-mode had 9.
+- New rules cover what the old ones left open. A second issue gets one line at the end as a later task. A question is settled by running something when that is possible, an ambiguous request gets one short question before the work starts, and a costly or one-way choice is asked before acting. A destructive step is still confirmed first. After three turns of "still broken", the reply stops changing code and tests the assumption the fixes share. The first and last lines of a reply must say on their own what happened and what to do next.
+- A list now shows at most five items per group and says how many more are held. Open decisions, risks, unverified claims, and a list asked for item by item still appear in full.
+- These rules now decide a reply's opening, order, length, and closing, also under a loaded skill. A section or an output format that the skill names stays. Under fy-mode the goal that poteto-mode restates no longer comes first in a reply. A subagent brief and a PR's `## Why` still open with the goal.
+
+### Build
+
+- `tests/reply-shape.test.mjs` fails when the style or fy-mode loses a rule, numbers a rule the other lacks, or rewords a pinned phrase. It pins phrases, not meaning.
+
 ## [1.8.3] - 2026-11-29
 
 Built from upstream pstack v0.15.48 (https://github.com/cursor/plugins/tree/41e4009), checked against oh-my-claudecode v5.8.9 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/b8fe868).
