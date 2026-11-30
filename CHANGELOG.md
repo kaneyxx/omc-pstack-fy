@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.8.5] - 2026-11-30
+
+Built from upstream pstack v0.15.49 (https://github.com/cursor/plugins/tree/4d5593e), checked against oh-my-claudecode v5.8.9 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/b8fe868).
+
+### Added
+
+- `/omc-pstack-fy:statechart` now also takes a Lean 4 proof, from upstream pstack v0.15.49. Give it a `.lean` file and a theorem name. It writes a lemma dependency flowchart, a proof tree, a report, and a facts file, and it flags each unproven gap, failing step, native computation, and custom axiom. A `--view` module puts the charts in plain English for a reader who does not write Lean. The file must be pinned to Lean `v4.34.1` or have no `lean-toolchain`. The TLA+ mode works as before. The README, `/omc-pstack-fy:poteto-help`, and guide 06 each describe the new mode.
+
+### Changed
+
+- The README's download warning for `/omc-pstack-fy:statechart` now covers the Lean mode. With mise installed, `LEAN_SYSROOT` unset, and no `lean` on your path, the first Lean proof installs a Lean toolchain through mise, close to a GB. A Lean proof runs code from the Lean package that holds the file and writes build files into that package, so run it only on a package you trust.
+- The `statechart` skill text now calls the person who decides the operator, where it said the reader or the user.
+
 ## [1.8.4] - 2026-11-30
 
 Built from upstream pstack v0.15.48 (https://github.com/cursor/plugins/tree/41e4009), checked against oh-my-claudecode v5.8.9 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/b8fe868).
