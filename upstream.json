@@ -3,9 +3,9 @@
     "repository": "https://github.com/cursor/plugins",
     "track": "main",
     "versionFile": "pstack/plugin.json",
-    "ref": "4d5593ed7f5d978ab643800443aad3d8c131d289",
-    "committedAt": "2026-11-28T23:18:32-06:00",
-    "version": "0.15.49",
+    "ref": "ee0b0d82edfc0b352f78943a4703b7866d0f98e6",
+    "committedAt": "2026-12-02T18:08:24-08:00",
+    "version": "0.15.50",
     "paths": [
       "pstack",
       "cursor-team-kit"
@@ -13,12 +13,12 @@
     "rea": {
       "pstack": {
         "version": "6.8.0",
-        "manifest_id": "hsm_b49917f7f8aef35c3f43385b9baa81d4521b0cd4760e86c7f7c94ac1fcaddc04",
-        "root_sha256": "83988549d57d53ea10cde2539cba77b625744e3ea6519761b7ffc44a44754310"
+        "manifest_id": "hsm_29b2e6017f2e81d0988cdbb0b3ed2235dd93e7c907b59f4e14b55821713694c5",
+        "root_sha256": "77b6d922f86a86a98f6392d8284560a4716e330287892e028770e94285508bc2"
       },
       "cursor-team-kit": {
         "version": "6.8.0",
-        "manifest_id": "hsm_980862d23ed6e3096d730d2d32df22b0461abe902e5c797599210d2935cfb504",
+        "manifest_id": "hsm_3d61ee7e8f0383ede70796c2696553832ee4d5467f76d1880b27c34f8d6d9cfa",
         "root_sha256": "9f80489a6418311f489eb4d4e0c73b980076bc00b70b20f4a94dd0300cb1d1d6"
       }
     }
