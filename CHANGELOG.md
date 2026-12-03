@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.8.6] - 2026-12-03
+
+Built from upstream pstack v0.15.50 (https://github.com/cursor/plugins/tree/ee0b0d8), checked against oh-my-claudecode v5.8.10 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/a1ae209).
+
+### Changed
+
+- The hook now treats oh-my-claudecode 5.8.10 as verified, so OMC 5.8.10 no longer gets the version note at session start. OMC 5.8.10 adds its own `reframe` skill. `/omc-pstack-fy:reframe` still runs this plugin's port, and the bridge text did not change.
+- The compatible list is now empty, because OMC 5.8.9 and earlier have no `reframe` skill and so fail the updated check. A session with one of those versions installed gets the version note until you update OMC. The bridge works the same on them.
+- The `statechart` skill text is shorter, from upstream pstack v0.15.50. Its commands, options, and exit codes did not change. It now tells you to copy a Lake package into a temporary folder before a Lean run, so that `.lake/` stays out of your checkout.
+
 ## [1.8.5] - 2026-11-30
 
 Built from upstream pstack v0.15.49 (https://github.com/cursor/plugins/tree/4d5593e), checked against oh-my-claudecode v5.8.9 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/b8fe868).

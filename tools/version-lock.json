@@ -1,12 +1,12 @@
 {
-  "version": "1.8.5",
-  "contentSha256": "e9587a1b470eac17dfaa52f8c7d7b582edfa55664eef4f25741f9115c71e1f9e",
+  "version": "1.8.6",
+  "contentSha256": "76ade6879e48dd0c162cbb503b4dade2aabc92a967bba6953d1bce106721f60b",
   "upstream": {
-    "ref": "4d5593ed7f5d978ab643800443aad3d8c131d289",
-    "version": "0.15.49"
+    "ref": "ee0b0d82edfc0b352f78943a4703b7866d0f98e6",
+    "version": "0.15.50"
   },
   "omc": {
-    "ref": "b8fe8682ae5b3696d96ef43225c06b7461327a26",
-    "version": "5.8.9"
+    "ref": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+    "version": "5.8.10"
   }
 }
