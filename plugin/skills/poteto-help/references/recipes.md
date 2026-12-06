@@ -7,6 +7,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 - `/omc-pstack-fy:poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
 - `/omc-pstack-fy:in-your-own-words <long or messy ask>`
 - `/omc-pstack-fy:sharpen <the prompt you're about to send>`
+- `/omc-pstack-fy:reframe <what you're building, in your own words>`
 - `/omc-pstack-fy:poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use /omc-pstack-fy:how to understand <subsystem>. then use /omc-pstack-fy:why to find out why it broke recently.`
 - `/omc-pstack-fy:recall my work on <topic> from last week, then read <issue>.`
@@ -34,6 +35,7 @@ Swap in the real paths, skills, and done checks. Informal wording works.
 ## Review and ship
 
 - `/omc-pstack-fy:interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the Dropped list too.
+- `/omc-pstack-fy:no-prose <dir or repo>` audits agent-facing markdown, encodes enforceable rules in code and lints, and prunes the rest by blinded ablation.
 - `/omc-pstack-fy:create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.` After merges or refactors in that code: [`/omc-pstack-fy:maintain-formal-verification-skill`](../../maintain-formal-verification-skill/SKILL.md).
 - `/omc-pstack-fy:swarm check every package under <dir> against its check script. one worker per package. one report.`
 - `/omc-pstack-fy:poteto-mode open the pr. small ordered commits, evidence in the description.`

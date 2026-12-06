@@ -93,9 +93,9 @@
     },
     {
       "file": "skills/poteto-mode/playbooks/eval.md",
-      "find": "5. **Spawn one blinded judge** on a different model family per the **arena** skill's Phase C.",
-      "replace": "5. **Spawn one blinded judge** as the **arena** skill's Phase C does, but take its model from the `second opinion` line. Prefer an entry on a different vendor from yours, else a different model, such as opus against sonnet. When every entry shares your model, use the no-line rule below. An external judge runs read-only through the **pstack-ask** skill. Its throwaway copy of the repository does not reach the candidates' dirs, so inline each output under its sanitized label. With no line, the judge runs on sonnet when you run on opus, and on opus otherwise. Name the panel in the reply. \"Cross-vendor panel (claude, codex)\" is stronger evidence than \"same-vendor panel (opus, sonnet)\".",
-      "why": "The second opinion line replaces a different model family, per the Phase 3 contract, and may name another vendor's model. With no line, a different Claude model is the closest match. Naming the panel keeps the reply from overstating the verdict."
+      "find": "5. **Grade deterministically first, then spawn one blinded judge** from a vendor other than yours, per the **arena** skill's Phase C (skip the judge when deterministic checks decide the outcome).",
+      "replace": "5. **Grade deterministically first, then spawn one blinded judge** as the **arena** skill's Phase C does, but take its model from the `second opinion` line (skip the judge when deterministic checks decide the outcome). Prefer an entry on a different vendor from yours, else a different model, such as opus against sonnet. When every entry shares your model, use the no-line rule below. An external judge runs read-only through the **pstack-ask** skill. Its throwaway copy of the repository does not reach the candidates' dirs, so inline each output under its sanitized label. With no line, the judge runs on sonnet when you run on opus, and on opus otherwise. Name the panel in the reply. \"Cross-vendor panel (claude, codex)\" is stronger evidence than \"same-vendor panel (opus, sonnet)\".",
+      "why": "The second opinion line replaces a judge from another vendor, per the Phase 3 contract, and may name another vendor's model. With no line, a different Claude model is the closest match. Naming the panel keeps the reply from overstating the verdict."
     },
     {
       "file": "skills/poteto-mode/playbooks/eval.md",

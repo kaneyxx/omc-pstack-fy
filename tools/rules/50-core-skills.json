@@ -363,6 +363,12 @@
       "why": "Claude Code has no create-skill built-in. skill-creator is its skill-authoring guide."
     },
     {
+      "file": "docs/guide/09-make-it-yours.md",
+      "find": "(`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs)",
+      "replace": "(`AGENTS.md`, `CLAUDE.md`, `.claude/rules/**`, `.claude/skills/**`, and architecture docs)",
+      "why": "Claude Code loads project rules from .claude/rules/ and project skills from .claude/skills/, so those folders are the agent-facing prose no-prose audits."
+    },
+    {
       "file": "docs/guide/10-recipes-and-pitfalls.md",
       "find": "Run them as cloud agents, or say \"own worktree per attempt\".",
       "replace": "Say \"own worktree per attempt\", and each agent gets its own checkout.",

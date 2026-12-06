@@ -99,6 +99,7 @@ The default answer is [`/omc-pstack-fy:poteto-mode`](../poteto-mode/SKILL.md), w
 | Turn their own working habits into a personal mode skill | [`/omc-pstack-fy:automate-me`](../automate-me/SKILL.md) |
 | Turn what a finished task taught into skill edits | [`/omc-pstack-fy:reflect`](../reflect/SKILL.md) |
 | Stop agents from repeating the same mistakes in this repo | [`/omc-pstack-fy:correct`](../correct/SKILL.md) |
+| Audit agent-facing prose, replace enforceable rules with code and checks, and prune the rest by blinded ablation | [`/omc-pstack-fy:no-prose`](../no-prose/SKILL.md) |
 | Find their way around pstack | [`/omc-pstack-fy:poteto-help`](SKILL.md) |
 
 If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.
@@ -110,6 +111,7 @@ Close calls:
 - [`/omc-pstack-fy:interrogate`](../interrogate/SKILL.md) reviews the diff. [`/omc-pstack-fy:blast-radius`](../blast-radius/SKILL.md) looks for breakage outside the diff and proves the one fact that makes the change safe.
 - [`/omc-pstack-fy:recall`](../recall/SKILL.md) rebuilds context across recent chats. [`/omc-pstack-fy:ketchup`](../ketchup/SKILL.md) covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.
 - [`/omc-pstack-fy:figure-it-out`](../figure-it-out/SKILL.md) designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
+- [`/omc-pstack-fy:correct`](../correct/SKILL.md) starts from recurring agent mistakes and encodes fixes. [`/omc-pstack-fy:no-prose`](../no-prose/SKILL.md) audits existing docs, rules, and skills top-down and deletes prose that fails blinded ablation.
 
 Bundled with omc-pstack-fy, but not part of pstack:
 
