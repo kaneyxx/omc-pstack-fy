@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.8.7] - 2026-12-06
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.8.10 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/a1ae209).
+
+### Added
+
+- `/omc-pstack-fy:no-prose`, from upstream pstack v0.15.51. It audits the prose that agents read in a repository, such as `AGENTS.md`, `CLAUDE.md`, `.claude/rules/**`, and `.claude/skills/**`. It deletes claims that restate code, turns each enforceable rule into a type, a lint, or a test, and keeps the rest only when a blinded ablation shows that it helps. The plugin README, guide 09, and `/omc-pstack-fy:poteto-help` each describe it.
+- In this build the ablation runs each replicate as its own Claude Code session in its own `git clone`, because an `Agent` subagent reads the instruction files of the main conversation. Before it grades, the skill checks from each run's transcript which instruction files and skills the run loaded, and it prunes nothing when a check fails. Nobody has run the ablation end to end in a real session yet. A `claude -p` session started from a Bash call can skip a fresh clone's instruction files, and then the check stops the run.
+
+### Changed
+
+- The Eval playbook is rewritten, from upstream pstack v0.15.51. It freezes the design before a run, pairs the variant with a control arm, grades with deterministic checks before any judge, and reports dropouts. The judge still comes from your `second opinion` line.
+- `/omc-pstack-fy:poteto-help` now lists `/omc-pstack-fy:reframe` in its recipes.
+
 ## [1.8.6] - 2026-12-03
 
 Built from upstream pstack v0.15.50 (https://github.com/cursor/plugins/tree/ee0b0d8), checked against oh-my-claudecode v5.8.10 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/a1ae209).
