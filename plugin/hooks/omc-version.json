@@ -1,4 +1,6 @@
 {
-  "verified": "5.8.10",
-  "compatible": []
+  "verified": "5.9.0",
+  "compatible": [
+    "5.8.10"
+  ]
 }
