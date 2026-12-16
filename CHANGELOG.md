@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.8.8] - 2026-12-16
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.9.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/95af2cb).
+
+### Changed
+
+- The hook now treats oh-my-claudecode 5.9.0 as verified and keeps 5.8.10 on the compatible list, so neither version gets the version note at session start. The plugin's skills, agents, and bridge text did not change.
+- OMC 5.9.0 runs its `security-reviewer` agent on sonnet, where 5.8.10 used opus. To keep it on opus, set `agents.securityReviewer.model` to `"opus"` in `~/.config/claude-omc/config.jsonc`. A call that names its own model still wins.
+
 ## [1.8.7] - 2026-12-06
 
 Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.8.10 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/a1ae209).
