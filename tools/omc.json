@@ -246,6 +246,13 @@
       "ours": "skills/fy-mode/SKILL.md",
       "uses": "a plan in `.omc/plans/`",
       "why": "fy-mode's project check passes on a plan where plan saves it."
+    },
+    {
+      "omc": "agents/explore.md",
+      "find": "`context.readBudget.maxBytes`, default 45000; `context.readBudget.maxLines`, default 1500) is warned once and denied afterwards",
+      "ours": "skills/poteto-mode/playbooks/pause-safely.md",
+      "uses": "45,000 bytes or 1,500 lines",
+      "why": "Pause safely states OMC's default read budget, and that a whole read over it is warned once and then denied, as the size a resume note must fit."
     }
   ]
 }

@@ -175,6 +175,7 @@ These are the owner's choices, not translations of Lauren's pstack.
 - The style and fy-mode's **Shape every reply for action** section carry the same reply rules. They decide each reply's opening, order, length, and closing, also under a loaded skill. A section or an output format that the skill names stays. `tests/reply-shape.test.mjs` fails when either one loses a rule.
 - They live in `tools/rules/80-personal.json`, `overlays/hooks/`, `overlays/output-styles/`, `overlays/skills/unslop-zh/`, and `overlays/skills/fy-mode/`, apart from the translation rules.
 - Upstream retired the `hardest tasks` role in pstack v0.15.43. This plugin keeps it at `fable xhigh`, and falls back to `opus` when Fable's quota runs out. The role's line is in `overlays/skills/setup-pstack/SKILL.md`, and its rules are in `tools/rules/80-personal.json`.
+- A resume note from the Pause safely playbook must fit one whole Read, under Read's 25,000-token cap and oh-my-claudecode's read budget. A note that later sessions extend keeps its standing state in one file and moves history out. The rule is in `tools/rules/80-personal.json`.
 
 ## Contributing
 

@@ -66,6 +66,12 @@
       "find": "/poteto-mode migrate every package to the new store. own it until each one is converted and merged. i'll check in twice a day.\n```\n",
       "replace": "/poteto-mode migrate every package to the new store. own it until each one is converted and merged. i'll check in twice a day.\n```\n\nWith oh-my-claudecode installed and enabled, poteto-mode hands a standing multi-day program like this one to OMC's ultragoal, team, or ralph instead.\n",
       "why": "The owner's layer split: OMC commands multi-day programs. Without this, the guide routes a standing program to figure-it-out, which contradicts poteto-mode's OMC routing."
+    },
+    {
+      "file": "skills/poteto-mode/playbooks/pause-safely.md",
+      "find": "4. Write the resume note off-context. Capture intent, what you were doing, progress and what's verified, current state, next steps, key files, and gotchas.",
+      "replace": "4. Write the resume note off-context. Capture intent, what you were doing, progress and what's verified, current state, next steps, key files, and gotchas. Keep the note small enough for one whole Read. Read returns at most 25,000 tokens by default. With oh-my-claudecode installed and enabled, a whole read of a file over 45,000 bytes or 1,500 lines gets one warning by default and is then denied. A note that later sessions extend keeps the current state, every standing decision, the open items, and the next step in that one file. It moves finished history into separate files, read only when needed, and names each one in one line.",
+      "why": "The owner's choice of 2026-12-21. Read returns at most 25,000 tokens, and OMC refuses a repeated whole read over its budget, so a note that outgrows one read resumes from a partial view."
     }
   ]
 }

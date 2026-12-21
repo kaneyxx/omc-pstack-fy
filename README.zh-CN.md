@@ -100,6 +100,7 @@ claude plugin update omc-pstack-fy@omc-pstack-fy
 - 这个 output style 和 fy-mode 的 **Shape every reply for action** 这一节有同一套回复规则。这套规则决定每条回复的开头、顺序、长度和结尾，加载其他 skill 时也一样。skill 指定的段落和输出格式会保留。任一处少了一条规则，`tests/reply-shape.test.mjs` 就会失败。
 - 这些个人调整放在 `tools/rules/80-personal.json`、`overlays/hooks/`、`overlays/output-styles/`、`overlays/skills/unslop-zh/` 和 `overlays/skills/fy-mode/`，和翻译规则分开。
 - 上游在 pstack v0.15.43 取消了 `hardest tasks` 这个角色。这个 plugin 保留它，默认值是 `fable xhigh`。Fable 的额度用完时，改用 `opus`。这个角色的设置写在 `overlays/skills/setup-pstack/SKILL.md` 里，规则写在 `tools/rules/80-personal.json` 里。
+- Pause safely playbook 写下的接续笔记，必须用一次 Read 就能完整读完。它不能超过 Read 的 25,000 token 上限，也不能超过 oh-my-claudecode 的读取预算。之后的会话会继续增补的笔记，要把长期有效的状态留在同一个文件里，并把历史记录移出去。这条规则写在 `tools/rules/80-personal.json` 里。
 
 ## 只有英文版的章节
 
