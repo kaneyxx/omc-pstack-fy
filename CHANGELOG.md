@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.8.9] - 2026-12-21
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.26.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/0ab1d08).
+
+### Changed
+
+- The hook now treats oh-my-claudecode 5.26.0 as verified. OMC 5.26.0 adds 12 skills, so the compatible list is empty, and a session on any other OMC version gets the version note. The plugin's skills, agents, and bridge text did not change.
+- OMC 5.26.0 adds the `verification: parent` marker to `executor`, `ralph`, `autopilot`, and `team`. A parallel OMC worker that carries it skips the full build and the full test suite, and the parent runs them once. The bridge does not use the marker yet, so a `omc-pstack-fy:poteto-agent` delegate still runs its full verification, as it did on 5.9.0.
+- OMC 5.26.0 adds a strict final gate to `ultragoal`, off by default. With `OMC_ULTRAGOAL_STRICT_GATE=1` it needs review records from `code-reviewer` and `architect` for the current tree. The bridge keeps both agents. Fix interrogate's findings before the last `code-reviewer` run, or the gate asks for that review again.
+
 ## [1.8.8] - 2026-12-16
 
 Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.9.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/95af2cb).
