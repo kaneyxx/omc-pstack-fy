@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.8.11] - 2026-12-22
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.27.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/2796367).
+
+### Changed
+
+- The Pause safely playbook now says that a resume note must fit one whole Read. Read returns at most 25,000 tokens by default. With oh-my-claudecode installed and enabled, a whole read of a file over 45,000 bytes or 1,500 lines gets one warning by default and is then denied. A note that later sessions extend keeps the current state, every standing decision, the open items, and the next step in one file, and moves finished history into separate files. This is an owner's choice, and the README lists it under Personal choices.
+- The build now pins the sentence in oh-my-claudecode's `agents/explore.md` that states the default read budget and the warn-then-deny behavior. A sync that rewrites it fails the build until the playbook is checked again.
+
 ## [1.8.10] - 2026-12-21
 
 Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.27.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/2796367).
