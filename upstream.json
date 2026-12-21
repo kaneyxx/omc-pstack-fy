@@ -37,10 +37,10 @@
       "src/features/delegation-routing/types.ts",
       "src/ultragoal/artifacts.ts"
     ],
-    "ref": "0ab1d087c445e6d652bcc806c2469a2263fa0367",
-    "tag": "v5.26.0",
-    "committedAt": "2026-12-21T08:37:56+09:00",
-    "version": "5.26.0",
+    "ref": "27963670bc3f7a6771c7e7766dee1fd59caf6f55",
+    "tag": "v5.27.0",
+    "committedAt": "2026-12-21T15:37:23+09:00",
+    "version": "5.27.0",
     "compatible": [
       {
         "version": "5.7.5",
@@ -153,6 +153,10 @@
       {
         "version": "5.9.0",
         "contract": "34edba3e58853455497d5ab8365b456a59b63848377a587dd3a5bc6d38a280d3"
+      },
+      {
+        "version": "5.26.0",
+        "contract": "1d65b81a2137f6622a871eea4c014f193368f1e7324ab865d1daaa355f08ba4e"
       }
     ]
   }
