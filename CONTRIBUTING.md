@@ -63,7 +63,7 @@ You need git and Node 22, the version CI uses. `node tools/sync.mjs --verify` fe
 3. Run `node tools/build.mjs`. The last line must be `Cursor names left for native rewrites: 0`. A `FAIL` line names the rule, the fork, or the OMC anchor to fix. A `NOTE` line about the release is expected, because the maintainer releases after merge.
 4. Run `git diff --stat plugin/`. It should list only the files your change targets. An extra file often means a substitution matched more text than you meant.
 5. Run `claude --plugin-dir ./plugin` from the repo root to try the built plugin in Claude Code for that session only. If you have omc-pstack-fy installed, disable it first with `claude plugin disable omc-pstack-fy@omc-pstack-fy` to avoid two copies of the same skill, and enable it again when you finish.
-6. Run the tests with `node --test tests/*.test.mjs`.
+6. Run the tests with `node --test tests/*.test.mjs`. `tests/read-budget.test.mjs` checks every file that git tracks or would add outside `vendor/` and `plugin/`, except the generated `CHANGELOG.md`. It fails when a file is over 45,000 bytes or 1,500 lines. That is oh-my-claudecode's default limit for one whole Read. Split a file over the limit by topic.
 7. Run `node tools/sync.mjs --verify` to confirm that `vendor/` still matches the pinned commits.
 8. Run `node tools/build.mjs --check --skip-release-lock` to confirm that `plugin/` matches what the build writes.
 9. Commit your change and the regenerated `plugin/` together.
