@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.8.10] - 2026-12-21
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.27.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/2796367).
+
+### Changed
+
+- The hook now treats oh-my-claudecode 5.27.0 as verified. OMC 5.27.0 adds one skill, `repo-health`, so the compatible list is empty, and a session on any other OMC version gets the version note. The plugin's skills, agents, and bridge text did not change.
+- OMC 5.27.0's `repo-health` reports on a repository's issue and pull request trends from a metrics series under `.omc/`. It spawns no agent, so the bridge routes nothing for it.
+
 ## [1.8.9] - 2026-12-21
 
 Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.26.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/0ab1d08).
