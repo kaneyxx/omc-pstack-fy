@@ -44,7 +44,7 @@ To fork a pstack file, follow these steps:
 3. Delete every edit in `tools/rules/` whose `file` is `<path>`. An edit cannot target an overlay, so each edit left fails the build once, as in this line:
 
 	```
-	FAIL edit target skills/how/SKILL.md (tools/rules/50-core-skills.json) is an overlay. Make the change in overlays/skills/how/SKILL.md instead.
+	FAIL edit target skills/how/SKILL.md (tools/rules/54-panel-skills.json) is an overlay. Make the change in overlays/skills/how/SKILL.md instead.
 	```
 
 4. Register the fork in the `forks` field of the topic's rules file, with the hash that `shasum -a 256 vendor/pstack/<path>` prints. The build compares that hash with the sha256 of the vendored upstream file.

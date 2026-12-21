@@ -1,0 +1,258 @@
+{
+  "about": "Native rewrites for the plugin README and the guide. See docs/claude-code-mapping.md.",
+  "edits": [
+    {
+      "file": "README.md",
+      "find": "this turns cursor into a real engineering team.",
+      "replace": "this turns claude code into a real engineering team.",
+      "why": "The reader runs Claude Code."
+    },
+    {
+      "file": "README.md",
+      "find": "**cursor gives you the best of all worlds.** every frontier model has its strengths and weaknesses. use any model with pstack. in fact, many of my skills use multi-model workflows to take advantage of each model's unique strengths.",
+      "replace": "**pstack plays to each model's strengths.** every frontier model has its strengths and weaknesses. use any claude model with omc-pstack-fy. in fact, many of my skills use multi-model workflows to take advantage of each model's unique strengths. the default panels here seat fable, opus, and sonnet. models from one vendor share more blind spots than models from different vendors, so their agreement is weaker evidence than a cross-vendor panel's.",
+      "why": "Claude Code subagents run Claude models, and only the review and judging roles can add another vendor's model through pstack-ask. Say what the default panels are and what their agreement is worth."
+    },
+    {
+      "file": "README.md",
+      "find": "```bash\n/add-plugin pstack\n```\n\nin claude code:\n\n",
+      "replace": "",
+      "why": "/add-plugin is Cursor's install command. The plugin marketplace lines below are the whole install."
+    },
+    {
+      "file": "README.md",
+      "find": "claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.",
+      "replace": "claude code prefixes plugin commands and agents with the plugin name. every command here already carries it, such as `/poteto-mode`, and the delegate agent is `omc-pstack-fy:poteto-agent`. `/setup-pstack` writes your model choices to `~/.claude/rules/omc-pstack-fy-models.md`. a few upstream steps need a cursor-only service, such as starting bugbot or a cursor automation. omc-pstack-fy skips those with a one-line note.",
+      "why": "The skills are native now, so there is no adapter to read. The rule file is named omc-pstack-fy-models.md so the official pstack can stay installed beside it."
+    },
+    {
+      "file": "README.md",
+      "find": "prose, and judgment go to opus 5.5 at xhigh, and no role runs above xhigh.",
+      "replace": "prose, and judgment go to opus at xhigh, and no role runs above xhigh.",
+      "why": "omc-pstack-fy runs Claude models by their Agent tool aliases."
+    },
+    {
+      "file": "README.md",
+      "find": "the default panel is fable 5.2 / opus 5.5 / gemini 4 neon.",
+      "replace": "the default panel is fable / opus / sonnet.",
+      "why": "omc-pstack-fy runs Claude models by their Agent tool aliases. Sonnet takes the Gemini seat, so the default panel keeps three models."
+    },
+    {
+      "file": "README.md",
+      "find": "pick `/poteto-mode` from the `/` menu before you type your task, so cursor attaches the skill to the message.",
+      "replace": "start your message with `/poteto-mode`, then type your task, so claude code loads the skill with it.",
+      "why": "Claude Code loads a skill when the message starts with its command."
+    },
+    {
+      "file": "README.md",
+      "find": "to keep [`/poteto-mode`](./skills/poteto-mode/SKILL.md) on across turns, pick it from the `/` menu and press option+enter (mac) or alt+enter (windows) instead of enter. that makes it a [custom mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which cursor offers in the agents window and the cli. it stays in context every turn until you exit the mode. plain enter attaches it to one message only.",
+      "replace": "[`/poteto-mode`](./skills/poteto-mode/SKILL.md) stays on across turns by itself. a loaded skill stays in context for the rest of the session. compaction keeps only the start of a long skill, so run it again after a compaction or in a new session.",
+      "why": "Claude Code has no custom mode. A loaded skill stays in context until compaction."
+    },
+    {
+      "file": "README.md",
+      "find": "works extremely well with cursor's `/loop` command. you can make cursor work for many hours without sacrificing rigor.",
+      "replace": "works extremely well with claude code's `/loop` command. you can make claude code work for many hours without sacrificing rigor.",
+      "why": "Claude Code has its own /loop."
+    },
+    {
+      "file": "README.md",
+      "find": "[`subagent_type: \"poteto-agent\"`](./agents/poteto-agent.md)",
+      "replace": "[`subagent_type: \"omc-pstack-fy:poteto-agent\"`](./agents/poteto-agent.md)",
+      "why": "Claude Code names plugin agents with the plugin prefix.",
+      "count": 2
+    },
+    {
+      "file": "README.md",
+      "find": "available as `subagent_type: \"comment-sicko\"`.",
+      "replace": "available as `subagent_type: \"omc-pstack-fy:comment-sicko\"`.",
+      "why": "Claude Code names plugin agents with the plugin prefix."
+    },
+    {
+      "file": "README.md",
+      "find": "## not shipped here\n\na few things `poteto-mode` references but doesn't bundle:\n\n- `/deslop` and the `deslop` skill ship in the `cursor-team-kit` plugin.\n- `control-cli` (for CLIs and TUIs) and `control-ui` (for browser, Electron, web) ship in `cursor-team-kit` too.\n- `/create-skill` is a cursor built-in. cursor also ships a built-in `/autopilot` that watches a pr. inside `poteto-mode`, pr-status requests go to the [babysit playbook](./skills/poteto-mode/playbooks/babysit.md) instead.\n\ninstall `cursor-team-kit` alongside pstack if you want the full set.",
+      "replace": "## borrowed skills\n\nupstream keeps three skills that `poteto-mode` uses in a separate plugin. omc-pstack-fy bundles them, so they work out of the box:\n\n- [`/deslop`](./skills/deslop/SKILL.md) cleans slop out of the diff before each commit.\n- [`control-cli`](./skills/control-cli/SKILL.md) drives CLIs and TUIs.\n- [`control-ui`](./skills/control-ui/SKILL.md) drives browser, Electron, and web UIs.\n\nfor writing a skill, `poteto-mode` uses the `skill-creator` skill when your session lists it. omc-pstack-fy doesn't bundle that one. without it, a skill is a `SKILL.md` with `name` and `description` frontmatter under `.claude/skills/<name>/`, or `~/.claude/skills/<name>/` for a personal skill.",
+      "why": "deslop, control-cli, and control-ui are bundled. Claude Code has no create-skill or autopilot built-in, and skill-creator is its skill-authoring guide."
+    },
+    {
+      "file": "README.md",
+      "find": "cursor already has a great plan mode which works great with pstack.",
+      "replace": "claude code already has a great plan mode (shift+tab) which works great with pstack.",
+      "why": "Claude Code's plan mode is the native equivalent."
+    },
+    {
+      "file": "README.md",
+      "find": "writes a small always-applied rule mapping each role (code, judgment, the review panels) to a model.",
+      "replace": "writes a small rule file, `~/.claude/rules/omc-pstack-fy-models.md`, mapping each role (code, judgment, the review panels) to a model and an effort. claude code loads it into every new session.",
+      "why": "Claude Code loads every rule file in ~/.claude/rules/ at launch. The Agent tool takes a model and an effort."
+    },
+    {
+      "file": "README.md",
+      "find": "## automations\n\npstack also ships a dormant [benny automation pack](./automations/benny/). benny triages slack issue reports, then reproduces and fixes confirmed bugs with real ui evidence. its files are not registered as slash skills.\n\nto set it up, point cursor at [`FOR_AGENTS.md`](./automations/benny/FOR_AGENTS.md). setup copies the pack into the target repository at `.cursor/automations/benny/`, enables pstack there for shared skills, and keeps user configuration outside the copied pack. benny runs on cursor automations, so it is cursor-only.",
+      "replace": "## automations\n\nupstream pstack also ships a dormant [benny automation pack](./automations/benny/). benny triages slack issue reports, then reproduces and fixes confirmed bugs with real ui evidence. it runs on cursor's automation service, so omc-pstack-fy leaves it out. claude code's `/schedule` runs cloud routines on a cron if you want to build a pipeline like it.",
+      "why": "The build excludes the benny pack because it needs Cursor Automations. /schedule is Claude Code's scheduler."
+    },
+    {
+      "file": "docs/guide/README.md",
+      "find": "and Projects and automations that scale past one agent.",
+      "replace": "and coordinator sessions and scheduled routines that scale past one agent.",
+      "why": "Claude Code has no Projects or Automations. The overnight page now covers coordinator sessions and /schedule."
+    },
+    {
+      "file": "docs/guide/01-setup.md",
+      "find": "In a Cursor chat, run:\n\n```text\n/add-plugin pstack\n```\n\nCursor confirms the plugin is installed.\n\nIn Claude Code, run `/plugin",
+      "replace": "Run `/plugin",
+      "why": "The reader installs only through Claude Code's plugin marketplace."
+    },
+    {
+      "file": "docs/guide/01-setup.md",
+      "find": ". Claude Code prefixes plugin commands, so each command in this guide takes a `pstack:` prefix there, such as `/pstack:setup-pstack`, which writes its model rule to `~/.claude/rules/pstack-models.md`. The [Claude Code adapter](../harness/claude-code.md) covers the other differences.",
+      "replace": ". Claude Code prefixes plugin commands with the plugin name, and every command in this guide already carries it, such as `/setup-pstack`.",
+      "why": "The skills are native now, so there is no adapter to read. The rule file is described in the next section."
+    },
+    {
+      "file": "docs/guide/01-setup.md",
+      "find": "Code, prose, and judgment run on Opus 5.5 at `xhigh` reasoning,",
+      "replace": "Code, prose, and judgment run on Opus at `xhigh` reasoning,",
+      "why": "omc-pstack-fy runs Claude models by their Agent tool aliases."
+    },
+    {
+      "file": "docs/guide/01-setup.md",
+      "find": "You might be wondering what happens if you use Auto. Set a role to `inherit-parent` or `auto` and pstack omits the subagent `model` field, so the subagent inherits your parent chat model. Both values mean the same thing, and neither is a model slug.",
+      "replace": "You might be wondering how to keep a role on your chat's own model. Set it to `inherit` and pstack omits the subagent `model` field, so the subagent inherits your parent chat model. `inherit` is not a model name.",
+      "why": "Claude Code has no Auto model. inherit replaces both Cursor aliases."
+    },
+    {
+      "file": "docs/guide/01-setup.md",
+      "find": "- Set a role to `auto` or `inherit-parent` so it runs on the chat's own model.",
+      "replace": "- Set a role to `inherit` so it runs on the chat's own model.",
+      "why": "inherit replaces both Cursor aliases."
+    },
+    {
+      "file": "docs/guide/01-setup.md",
+      "find": "To keep `/poteto-mode` on for the whole chat, pick it from the `/` menu with Option+Enter (Mac) or Alt+Enter (Windows) instead of Enter. That makes it a [Custom Mode](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode), which stays in context on every turn until you exit it. Custom Modes are available in the Agents Window and the CLI. Plain Enter attaches the skill to one message, and it fades as the chat moves on.",
+      "replace": "`/poteto-mode` stays on for the whole chat, because a loaded skill stays in context for the rest of the session. Compaction keeps only the start of a long skill, so run `/poteto-mode` again after a compaction or in a new session.",
+      "why": "Claude Code has no custom mode. A loaded skill stays in context until compaction."
+    },
+    {
+      "file": "docs/guide/02-poteto-mode.md",
+      "find": "and a Custom Mode keeps `/poteto-mode` in context on every turn. [Set up pstack](./01-setup.md#run-your-first-task) shows how to start one.",
+      "replace": "and `/poteto-mode` stays in context for the rest of the session. [Set up pstack](./01-setup.md#run-your-first-task) says when to run it again.",
+      "why": "Claude Code has no custom mode. A loaded skill stays in context until compaction."
+    },
+    {
+      "file": "docs/guide/02-poteto-mode.md",
+      "find": "## Give parallel work its own machine\n\nIf you run several agents against one repository on one computer, they will fight over the working tree, the ports, and the build output. The cleanest isolation is a [cloud subagent](https://cursor.com/docs/subagents#cloud-subagents). Each one gets its own VM and branch, so it can install dependencies, run your app, and record video of the result without touching your machine. Type `/in-cloud` before the task, or ask the parent chat to hand work to cloud subagents.\n\nWhen the work has to stay local, ask for a worktree up front:",
+      "replace": "## Give parallel work its own worktree\n\nIf you run several agents against one repository on one computer, they will fight over the working tree, the ports, and the build output. The cleanest isolation is a subagent in its own git worktree, so ask the parent chat to hand parallel work to worktree subagents. The ports and the machine stay shared, so give each agent that runs the app its own port.\n\nTo pick the base and branch yourself, ask for a worktree up front:",
+      "why": "Claude Code subagents run on this machine. A worktree is their isolation, and it does not separate ports."
+    },
+    {
+      "file": "docs/guide/04-design.md",
+      "find": "A read-only judge from a different model vendor scores every candidate against a rubric. When no model from another vendor can run, the coordinator skips the judge and picks the base itself.",
+      "replace": "A read-only judge on a model other than your chat's scores every candidate against a rubric. When no other model can run, the coordinator skips the judge and picks the base itself.",
+      "why": "omc-pstack-fy's default judge pool holds only Claude models, so the judge is picked by model, with another vendor's model through pstack-ask first when the pool names one. The judge never runs on the chat's model."
+    },
+    {
+      "file": "docs/guide/04-design.md",
+      "find": "Adversaries find different failures.",
+      "replace": "Adversaries find different failures. The default panel seats fable, opus, and sonnet, three Claude models, which share more blind spots than models from different vendors.",
+      "why": "Upstream's default panel spans two vendors. omc-pstack-fy's default panel is same-vendor until an `interrogate reviewers` line adds another vendor's model through pstack-ask."
+    },
+    {
+      "file": "docs/guide/05-build-and-clean.md",
+      "find": "`/deslop` ships in the `cursor-team-kit` plugin, not in pstack. If you don't have it, ask for the same outcome in plain words: remove narrating comments, unsupported guards, dead compatibility paths, and unrelated edits.",
+      "replace": "omc-pstack-fy bundles [`/deslop`](../../skills/deslop/SKILL.md). It removes narrating comments, abnormal defensive checks, and other slop the branch added.",
+      "why": "deslop is bundled, so the fallback advice is not needed."
+    },
+    {
+      "file": "docs/guide/07-overnight.md",
+      "find": "an isolated worktree or cloud agent, and a decision log",
+      "replace": "an isolated worktree, and a decision log",
+      "why": "omc-pstack-fy has no cloud agents. Worktrees are the isolation."
+    },
+    {
+      "file": "docs/guide/07-overnight.md",
+      "find": "- `/loop` is Cursor's built-in wake mechanism, not a pstack skill. The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) uses it to re-check the finish condition on events or a heartbeat.",
+      "replace": "- `/loop` is Claude Code's built-in wake mechanism, not a pstack skill. It reruns a prompt on a fixed interval, such as `/loop 1h`, or at a pace the agent sets when you give no interval. The [Autonomous run playbook](../../skills/poteto-mode/playbooks/autonomous-run.md) uses it to re-check the finish condition.",
+      "why": "Claude Code's /loop runs on an interval or self-paced. It does not wake on events."
+    },
+    {
+      "file": "docs/guide/07-overnight.md",
+      "find": "or that you're about to go offline or restart Cursor.",
+      "replace": "or that you're about to go offline or restart Claude Code.",
+      "why": "The reader runs Claude Code."
+    },
+    {
+      "file": "docs/guide/07-overnight.md",
+      "find": "it spawns a reviewer on a different model family to read the trail",
+      "replace": "it spawns a reviewer on a different model from your chat's to read the trail",
+      "why": "omc-pstack-fy picks the reviewer by model, opus versus sonnet."
+    },
+    {
+      "file": "docs/guide/07-overnight.md",
+      "find": "A [Cursor Project](https://cursor.com/blog/projects) gives one coordinator agent a persistent thread. The coordinator doesn't write code. It directs subagents, which run in the cloud by default, so the work continues when your laptop is closed.",
+      "replace": "Give one coordinator agent a persistent thread, a Claude Code session you keep open or reopen with `claude --resume`. The coordinator doesn't write code. It directs subagents, each in its own worktree on your machine, so keep the machine awake while they run.",
+      "why": "Claude Code has no Projects or cloud subagents. A resumable session and worktree subagents are the native shape."
+    },
+    {
+      "file": "docs/guide/07-overnight.md",
+      "find": "- Give each body of work its own Project, such as a feature, a migration, a perf push, or a tech-debt cleanup. Several can run side by side.\n- Drag related chats into the Project, finished ones included. They become context for every agent in it.",
+      "replace": "- Give each body of work its own coordinator session, such as a feature, a migration, a perf push, or a tech-debt cleanup. Several can run side by side.\n- Load related chats into the coordinator with `/recall`, finished ones included. Their context then reaches every brief it writes.",
+      "why": "Claude Code has no Projects to drag chats into. /recall rebuilds context from past chats."
+    },
+    {
+      "file": "docs/guide/07-overnight.md",
+      "find": "One prompt can carry a whole Project, from research through execution:",
+      "replace": "One prompt can carry a whole program, from research through execution:",
+      "why": "Claude Code has no Projects."
+    },
+    {
+      "file": "docs/guide/07-overnight.md",
+      "find": "A scheduled or event-driven automation removes that step.",
+      "replace": "A scheduled routine removes that step, and Claude Code's `/schedule` runs one in the cloud on a cron.",
+      "why": "/schedule is Claude Code's scheduler. It runs on a cron, not on events."
+    },
+    {
+      "file": "docs/guide/07-overnight.md",
+      "find": "pstack ships this as a dormant [automation pack](../../automations/benny/README.md) for Slack issue reports. One automation triages each report. The other reproduces confirmed bugs and may prepare a small draft fix. Point an agent at its [`FOR_AGENTS.md`](../../automations/benny/FOR_AGENTS.md) and name the target repository to set it up.",
+      "replace": "Upstream pstack ships this as a dormant [automation pack](../../automations/benny/README.md) for Slack issue reports. One automation triages each report. The other reproduces confirmed bugs and may prepare a small draft fix. It runs on Cursor's automation service, so omc-pstack-fy leaves it out, but its files show both rules in practice.",
+      "why": "The build excludes the benny pack because it needs Cursor Automations."
+    },
+    {
+      "file": "docs/guide/09-make-it-yours.md",
+      "find": "through Cursor's built-in `create-skill` flow,",
+      "replace": "with the `skill-creator` skill when your session lists it,",
+      "why": "Claude Code has no create-skill built-in. skill-creator is its skill-authoring guide."
+    },
+    {
+      "file": "docs/guide/09-make-it-yours.md",
+      "find": "which routes through Cursor's built-in `create-skill`, validates",
+      "replace": "which uses the `skill-creator` skill when your session lists it, validates",
+      "why": "Claude Code has no create-skill built-in. skill-creator is its skill-authoring guide."
+    },
+    {
+      "file": "docs/guide/09-make-it-yours.md",
+      "find": "(`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/**`, `.cursor/skills/**`, and architecture docs)",
+      "replace": "(`AGENTS.md`, `CLAUDE.md`, `.claude/rules/**`, `.claude/skills/**`, and architecture docs)",
+      "why": "Claude Code loads project rules from .claude/rules/ and project skills from .claude/skills/, so those folders are the agent-facing prose no-prose audits."
+    },
+    {
+      "file": "docs/guide/10-recipes-and-pitfalls.md",
+      "find": "Run them as cloud agents, or say \"own worktree per attempt\".",
+      "replace": "Say \"own worktree per attempt\", and each agent gets its own checkout.",
+      "why": "omc-pstack-fy has no cloud agents. Worktrees are the isolation."
+    },
+    {
+      "file": "docs/guide/10-recipes-and-pitfalls.md",
+      "find": "- **Treating `auto` as a model slug.** `auto` and `inherit-parent` mean \"omit the model field so the subagent inherits the parent chat model.\"",
+      "replace": "- **Treating `inherit` as a model name.** `inherit` means \"omit the model field so the subagent inherits the parent chat model.\"",
+      "why": "inherit replaces both Cursor aliases."
+    },
+    {
+      "file": "docs/guide/10-recipes-and-pitfalls.md",
+      "find": "/poteto-help how do i get poteto-mode to stay on every turn?",
+      "replace": "/poteto-help how do i keep poteto-mode on after a compaction?",
+      "why": "A loaded skill already stays on every turn. Compaction is when it fades."
+    }
+  ]
+}
