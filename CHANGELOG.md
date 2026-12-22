@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.8.13] - 2026-12-22
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.29.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/f4b71cb).
+
+### Changed
+
+- The bridge now reroutes an OMC `designer` spawn to `omc-pstack-fy:poteto-agent` only when that designer writes code. Before, it rerouted every `designer` spawn in an OMC workflow, with the Feature playbook.
+- OMC 5.29.0's `design-audit` spawns `oh-my-claudecode:designer` to gather visual evidence for a report. That seat now stays with OMC's `designer`. A `designer` that implements UI in `team` is still rerouted.
+- The rule now reads `a designer or test-engineer that writes code`. The `test-engineer` limit means what it did, because a test is code.
+
 ## [1.8.12] - 2026-12-22
 
 Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.29.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/f4b71cb).
