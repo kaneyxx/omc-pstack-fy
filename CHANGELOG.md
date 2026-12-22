@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.8.12] - 2026-12-22
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.29.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/f4b71cb).
+
+### Changed
+
+- The hook now treats oh-my-claudecode 5.29.0 as verified. OMC 5.28.0 and 5.29.0 add 10 skills, so the compatible list stays empty, and a session on any other OMC version gets the version note. The plugin's skills, agents, and bridge text did not change.
+- OMC 5.28.0 adds `bot-webhook-ui` and `data-analysis`. OMC 5.29.0 adds `beads`, `design-audit`, `doc-sync`, `learn-codebase`, `pathfinder`, `plan-clusters`, `release-watch`, and `screenpipe`. None shares a name with a skill this plugin ships, and none replaces a step the bridge names.
+- OMC 5.29.0's `design-audit` spawns `oh-my-claudecode:designer` to gather visual evidence for a report. That seat writes no code. The bridge's code work rule names `designer` without that limit, and this release leaves the bridge text as it is.
+
 ## [1.8.11] - 2026-12-22
 
 Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.27.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/2796367).
