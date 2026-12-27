@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.8.14] - 2026-12-27
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.29.2 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/b26ef58).
+
+### Changed
+
+- The hook now treats oh-my-claudecode 5.29.2 as verified. OMC 5.29.2 adds 86 skills, so the compatible list stays empty, and a session on any other OMC version gets the version note. The plugin's skills, agents, and bridge text did not change.
+- 11 of the 86 are stubs for names OMC removed in 5.0.0, such as `ultrawork` and `ultraqa`. Ten forward to a current skill, and `mcp-setup` points to Claude Code's own MCP configuration. The other 75 are new. None shares a name with a skill this plugin ships, and none replaces a step the bridge names.
+- OMC 5.29.2's `extragoal`, `moonshot`, and `refine` hand work to `executor`, and `refactor` has a team mode that starts four. The bridge's code work rule already sends an `executor` spawn to `omc-pstack-fy:poteto-agent`, so the bridge text stays as it is.
+- `adversarial-qa --campaign` and the `merge-readiness` stub run OMC's review skill outside a workflow's final gate, and `refine` also spawns `executor` for plans and prose. The bridge names none of these cases, and this release leaves them to OMC.
+
 ## [1.8.13] - 2026-12-22
 
 Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.29.0 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/f4b71cb).
