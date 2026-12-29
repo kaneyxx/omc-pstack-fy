@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.8.15] - 2026-12-29
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.30.1 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/64b4d84).
+
+### Changed
+
+- The hook now treats oh-my-claudecode 5.30.1 as verified and 5.30.0 as compatible. A session on any other OMC version gets the version note. The plugin's skills, agents, and bridge text did not change.
+- OMC 5.30.0 adds two skills, `agent-mailbox` and `memory-review`. Both run only when the user types them. Neither shares a name with a skill this plugin ships, and neither hands out code work or runs a review gate.
+- OMC's `autopilot`, `ralph`, `team`, `ultragoal`, and `graph` now ask once for a USD cost limit before the first unit of work. The question changes no agent choice, review gate, or cleanup step that the bridge names. When a set limit is enforced, OMC stops the run at 100 percent, before any gate it has not reached.
+- OMC's `mem-search` is no longer limited to a typed command. It runs in its own context and reads past sessions of the project.
+
 ## [1.8.14] - 2026-12-27
 
 Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.29.2 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/b26ef58).
