@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.8.16] - 2027-01-02
+
+Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.31.1 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/f9a1e58).
+
+### Changed
+
+- The hook now treats oh-my-claudecode 5.31.1 as verified. No older OMC release counts as compatible, because the skill list changed, so a session on any other OMC version gets the version note. The plugin's skills, agents, and bridge text did not change.
+- OMC 5.31.1 adds 13 skills. They are `bash-stats`, `delegate`, `dream`, `features`, `follow-through`, `media-gen`, `memory-palace`, `provider-add`, `tracker-triage`, `undo`, `ux-adversary`, `verify-pr`, and `web-dogfood`. None shares a name with a skill this plugin ships, and none hands out code work or runs a review gate.
+- OMC 5.31.1 removes 11 skills that its own instructions already called retired. They are `ccg`, `deep-dive`, `learner`, `mcp-setup`, `merge-readiness`, `omc-reference`, `omc-teams`, `sciomc`, `ultraqa`, `ultrawork`, and `writer-memory`. This plugin does not route to any of them.
+- OMC's `autopilot` now defines its config keys in one section. `skipValidation: true`, which 5.30.1 already listed, skips Phase 4, so neither OMC's review nor the review the bridge adds there runs. The default keeps both.
+- OMC's `plan` now requires two sections in every saved plan, `## Ustalenia` and `## Następny krok`. OMC marks `babysit` deprecated, with removal in its next major release.
+- OMC's `ralph` gains an opt-in factcheck step after its cleanup step, and `team` gains an opt-in readiness step before shutdown. Neither changes an agent choice, review gate, or cleanup step that the bridge names.
+
 ## [1.8.15] - 2026-12-29
 
 Built from upstream pstack v0.15.51 (https://github.com/cursor/plugins/tree/ab87fbc), checked against oh-my-claudecode v5.30.1 (https://github.com/Yeachan-Heo/oh-my-claudecode/tree/64b4d84).
